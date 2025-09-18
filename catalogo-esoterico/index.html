@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Catálogo Esotérico — Mily</title>
+  <meta name="description" content="Catálogo esotérico de Mily — servicios, productos y agenda de citas." />
+  <meta property="og:title" content="Catálogo Esotérico — Mily" />
+  <meta property="og:description" content="Servicios esotéricos, productos y agenda de citas." />
+  <meta property="og:image" content="assets/logo.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <img src="assets/logo.png" alt="logo" class="logo-large" />
+      <div class="title-block">
+        <h1 class="site-title">Mily — Arte y Canalización</h1>
+        <p class="site-sub">Conecta. Sana. Transforma.</p>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav sticky" id="mainNav">
+    <div class="nav-inner">
+      <img src="assets/logo.png" alt="logo small" class="logo-small" />
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Inicio</a></li>
+        <li><a href="#about">Sobre mí</a></li>
+        <li><a href="#services">Servicios</a></li>
+        <li><a href="#products">Productos</a></li>
+        <li><a href="#agenda">Agenda</a></li>
+        <li><a href="#contact">Contacto</a></li>
+      </ul>
+      <button id="hamburger" aria-label="Abrir menú">☰</button>
+    </div>
+  </nav>
+
+  <main>
+    <section id="home" class="section hero">
+      <div class="container">
+        <h2 class="hero-quote">Encuentra calma, descubre luz — tu transformación comienza hoy.</h2>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container about-grid">
+        <img src="imagenes/mily.png" alt="Foto de Mily" class="about-img" />
+        <div class="about-text">
+          <h2>¿Quién es Mily?</h2>
+          <p id="milyBio"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section">
+      <div class="container">
+        <h2>Servicios</h2>
+        <div id="servicesGrid" class="grid"></div>
+      </div>
+    </section>
+
+    <section id="products" class="section">
+      <div class="container">
+        <h2>Productos</h2>
+        <div id="productsGrid" class="grid"></div>
+      </div>
+    </section>
+
+    <section id="agenda" class="section">
+      <div class="container">
+        <h2>Agendar / Registrar cita</h2>
+        <form id="bookingForm" class="form-card" aria-label="Formulario de reserva">
+          <div class="form-row">
+            <label>Nombre <input type="text" name="name" required /></label>
+            <label>Correo <input type="email" name="email" required /></label>
+          </div>
+          <div class="form-row">
+            <label>Teléfono <input type="tel" name="phone" required /></label>
+            <label>Servicio (opcional)
+              <select name="serviceId">
+                <option value="">-- escoger --</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-row">
+            <label>Fecha <input type="date" name="date" required /></label>
+            <label>Hora <input type="time" name="time" required /></label>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn">Enviar</button>
+            <button type="button" id="bookingWhatsapp" class="btn btn-ghost">Enviar por WhatsApp</button>
+          </div>
+          <div id="bookingMsg" class="note" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container">
+        <h2>Contacto</h2>
+        <p>WhatsApp: <a href="https://wa.me/573202301202" target="_blank">+57 320 2301202</a></p>
+        <p>Correo: <a href="mailto:mily@example.com">mily@example.com</a></p>
+      </div>
+    </section>
+  </main>
+
+  <aside id="cartDrawer" class="cart-drawer" aria-hidden="true">
+    <div class="cart-header">
+      <h3>Carrito</h3>
+      <button id="closeCart" aria-label="Cerrar carrito">✕</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total">Total: <span id="cartTotal">0</span> COP</div>
+      <div class="cart-actions">
+        <button id="checkoutBtn" class="btn">Pagar</button>
+        <button id="cartWhatsapp" class="btn btn-ghost">Pagar por WhatsApp</button>
+      </div>
+    </div>
+  </aside>
+
+  <button id="cartToggle" class="cart-toggle" aria-label="Abrir carrito">🛒 <span id="cartCount">0</span></button>
+
+  <!-- Modal container -->
+  <div id="modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-overlay"></div>
+    <div class="modal-content" role="document">
+      <button id="modalClose" class="modal-close" aria-label="Cerrar">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© Mily — Catálogo esotérico</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
